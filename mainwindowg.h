@@ -2,6 +2,7 @@
 #define MAINWINDOWG_H
 
 #include <QMainWindow>
+#include <QSerialPort>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,10 +19,15 @@ public:
     ~MainWindowg();
 
 private slots:
-    void on_pushButton_clicked();
-    void onCalculateButtonClicked();
+    void scanAndShowPorts();
+
+    void on_RefreshCom_clicked();
+
+    void on_openPortBtn_clicked();
+    void onSerialReadyRead();
 
 private:
     Ui::MainWindowg *ui;
+    QSerialPort *m_serial;
 };
 #endif // MAINWINDOWG_H
